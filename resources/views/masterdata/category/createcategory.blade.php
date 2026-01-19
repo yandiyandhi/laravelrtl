@@ -3,7 +3,7 @@
         <div class="modal-content">
 
             <div class="modal-header">
-                <h5 class="modal-title">Add Category</h5>
+                <h5 class="modal-title">Tambah Kategori</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
@@ -12,7 +12,7 @@
                 <div class="modal-body">
 
                     <div class="mb-2">
-                        <label class="form-label">Category Name</label>
+                        <label class="form-label">Nama Kategori</label>
                         <input type="text" name="name" class="form-control" required>
                     </div>
 

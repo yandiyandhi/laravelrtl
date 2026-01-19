@@ -12,7 +12,7 @@ class CategoryService
     public function store(array $data): Category
     {
         return DB::transaction(function () use ($data) {
-            $category = Category::withoutTrashed()->where('name', $data['name'])->first();
+            $category = Category::withTrashed()->where('name', $data['name'])->first();
 
             // Jika ada dan soft delete maka restore
             if ($category && $category->trashed()) {

@@ -3,7 +3,7 @@
         <div class="modal-content">
 
             <div class="modal-header">
-                <h5 class="modal-title">Edit Product</h5>
+                <h5 class="modal-title">Ubah Produk</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
@@ -33,11 +33,20 @@
                     <div class="mb-2">
                         <label class="form-label">Amount</label>
                         <input type="number" name="amount" id="amount" class="form-control">
+                        </select>
                     </div>
 
                     <div class="mb-2">
                         <label class="form-label">Qty</label>
-                        <input type="text" name="qty" id="qty" class="form-control">
+                        <select name="kuantitas_id" id="kuantitas_id" class="form-select select2" required>
+                            <option value="">-- Pilih Qty --</option>
+
+                            @foreach ($qty as $qtys)
+                                <option value="{{ $qtys->id }}">
+                                    {{ $qtys->nama_kuantitas }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
 
                 </div>

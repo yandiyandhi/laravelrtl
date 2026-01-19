@@ -8,15 +8,17 @@ use Illuminate\Http\Request;
 use App\Services\Product\ProductService;
 use App\Http\Requests\CreateProductRequest;
 use App\Http\Requests\EditProductRequest;
+use App\Models\Kuantitas;
 
 class ProductController extends Controller
 {
     public function index()
     {
         $categories = Category::orderBy('name')->get();
-        $products = Product::orderBy('product_name')->paginate(10);
+        $products = Product::with('kuantitas', 'kategori')->orderBy('product_name')->paginate(10);
+        $qty = Kuantitas::orderBy('nama_kuantitas')->get();
 
-        return view('masterdata.product.product', compact(['categories', 'products']));
+        return view('masterdata.product.product', compact(['categories', 'products', 'qty']));
     }
 
     public function store(CreateProductRequest $request, ProductService $products)

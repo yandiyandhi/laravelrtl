@@ -4,7 +4,10 @@ namespace App\Observers;
 
 use App\Models\product;
 use App\Models\ActivityLog;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Product as ModelsProduct;
+use App\Services\Product\ProductService;
 
 class ProductObserver
 {
@@ -75,5 +78,12 @@ class ProductObserver
     public function forceDeleted(product $product): void
     {
         //
+    }
+
+    public function saving(Product $product): void
+    {
+        $product->product_name = Str::title(
+            strtolower($product->product_name)
+        );
     }
 }

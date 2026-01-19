@@ -19,7 +19,7 @@ class ProductService
                 'product_name' => $data['product_name'],
                 'category_id'  => $data['category_id'],
                 'amount'       => $data['amount'],
-                'qty'          => $data['qty'],
+                'kuantitas_id' => $data['kuantitas_id'],
             ]);
             return $product;
         });

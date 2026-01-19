@@ -36,7 +36,16 @@
 
                     <div class="mb-2">
                         <label class="form-label">Qty</label>
-                        <input type="text" name="qty" class="form-control">
+                        {{-- <input type="text" name="qty" class="form-control"> --}}
+                        <select name="kuantitas_id" class="form-select select2" required>
+                            <option value="">-- Pilih Qty --</option>
+
+                            @foreach ($qty as $qty)
+                                <option value="{{ $qty->id }}">
+                                    {{ $qty->nama_kuantitas }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
 
                 </div>

@@ -33,7 +33,7 @@ class EditProductRequest extends FormRequest
             ],
             'category_id' => ['required', 'exists:categories,id'],
             'amount' => ['required', 'numeric', 'min:0'],
-            'qty' => ['required', 'max:15', 'min:0']
+            'kuantitas_id' => ['required']
         ];
     }
 
@@ -45,8 +45,8 @@ class EditProductRequest extends FormRequest
             'category_id.exists'    => 'Kategori tidak valid',
             'amount.required'       => 'Jumlah harga wajib diisi',
             'amount.numeric'        => 'Jumlah harus angka',
-            'qty.required'          => 'Qty wajib diisi',
-            'qty.integer'           => 'Qty harus angka bulat',
+            'kuantitas_id.required' => 'Qty wajib diisi',
+            'kuantitas_id.integer'  => 'Qty harus angka bulat',
         ];
     }
 }

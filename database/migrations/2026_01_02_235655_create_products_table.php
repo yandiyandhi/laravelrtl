@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('category_id');
             $table->string('product_name');
             $table->integer('amount');
-            $table->string('qty');
+            $table->foreignId('kuantitas_id');
             $table->timestamps();
             $table->softDeletes();
         });

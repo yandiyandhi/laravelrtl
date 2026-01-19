@@ -23,4 +23,14 @@ class Product extends Model
     {
         return 'uuid';
     }
+
+    public function kuantitas()
+    {
+        return $this->belongsTo(Kuantitas::class, 'kuantitas_id');
+    }
+
+    public function kategori()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
 }

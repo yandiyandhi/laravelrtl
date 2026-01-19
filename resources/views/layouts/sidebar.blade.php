@@ -36,7 +36,33 @@
             </a>
         </li>
 
-        <!-- Apps & Pages -->
+        <!-- Main Menu -->
+        <li class="menu-header small">
+            <span class="menu-header-text" data-i18n="Main Referensi">Main Referensi</span>
+        </li>
+
+        <!-- Layouts -->
+        <li class="menu-item {{ Route::is('kuantitas.index', 'level.index') ? 'open' : '' }}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons ti ti-layout-sidebar"></i>
+                <div data-i18n="Data Ref">Data Ref</div>
+            </a>
+
+            <ul class="menu-sub">
+                <li class="menu-item {{ Route::is('kuantitas.index') ? 'active' : '' }}">
+                    <a href="{{ route('kuantitas.index') }}" class="menu-link">
+                        <div data-i18n="Kuantitas Produk">Kuantitas Produk</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Route::is('level.index') ? 'active' : '' }}">
+                    <a href="{{ route('level.index') }}" class="menu-link">
+                        <div data-i18n="Level Rak">Level Rak</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- Main Menu -->
         <li class="menu-header small">
             <span class="menu-header-text" data-i18n="Main Menu">Main Menu</span>
         </li>
@@ -51,12 +77,12 @@
             <ul class="menu-sub">
                 <li class="menu-item {{ Route::is('product.index') ? 'active' : '' }}">
                     <a href="{{ route('product.index') }}" class="menu-link">
-                        <div data-i18n="Product">Product</div>
+                        <div data-i18n="Produk">Produk</div>
                     </a>
                 </li>
                 <li class="menu-item {{ Route::is('category.index') ? 'active' : '' }}">
                     <a href="{{ route('category.index') }}" class="menu-link">
-                        <div data-i18n="Category">Category</div>
+                        <div data-i18n="Kategori">Kategori & Rak</div>
                     </a>
                 </li>
             </ul>

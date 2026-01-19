@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Models\Category;
 use App\Models\ActivityLog;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 
@@ -76,5 +77,12 @@ class CategoryObserver
     public function forceDeleted(Category $category): void
     {
         //
+    }
+
+    public function saving(Category $category): void
+    {
+        $category->name = Str::title(
+            strtolower($category->name)
+        );
     }
 }

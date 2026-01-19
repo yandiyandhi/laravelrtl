@@ -32,7 +32,7 @@ class CreateProductRequest extends FormRequest
             ],
             'category_id' => ['required'],
             'amount' => ['required', 'numeric'],
-            'qty' => ['required', 'max:15']
+            'kuantitas_id' => ['required']
         ];
     }
 }

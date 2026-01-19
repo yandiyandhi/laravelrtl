@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Rak;
 use DomainException;
+use App\Models\Level;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Http\Requests\EditCategoryRequest;
@@ -16,7 +18,12 @@ class CategoryController extends Controller
         $categories = Category::orderBy('name')
             ->paginate(10);
 
-        return view('masterdata.category.category', compact('categories'));
+        $rak = Rak::with('level')->orderBy('nama_rak')
+            ->paginate(10);
+
+        $lvl = Level::orderBy('nama_level')->get();
+
+        return view('masterdata.category.category', compact('categories', 'rak', 'lvl'));
     }
 
     public function store(CreateCategoryRequest $request, CategoryService $categoryService)

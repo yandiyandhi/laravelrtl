@@ -12,10 +12,10 @@
 
             <div class="card">
                 <div class="card-header d-flex align-items-center justify-content-between">
-                    <h5 class="mb-0">Product</h5>
+                    <h5 class="mb-0">Produk</h5>
                     <a href="javascript:void(0)" class="btn btn-sm btn-primary" data-bs-toggle="modal"
                         data-bs-target="#modalTambahProduct">
-                        <i class="ti ti-plus me-1"></i> Add Product
+                        <i class="ti ti-plus me-1"></i> Tambah Produk
                     </a>
                 </div>
                 <div class="table-responsive text-nowrap">
@@ -23,10 +23,11 @@
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>Name</th>
-                                <th>Amount</th>
-                                <th>Qty</th>
-                                <th>Actions</th>
+                                <th>Nama Produk</th>
+                                <th>Kategori</th>
+                                <th>Jumlah</th>
+                                <th>Kuantitas</th>
+                                <th>aksi</th>
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
@@ -34,8 +35,9 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $product->product_name }}</td>
+                                    <td>{{ $product->kategori->name }}</td>
                                     <td>{{ $product->amount }}</td>
-                                    <td>{{ $product->qty }}</td>
+                                    <td>{{ $product->kuantitas->nama_kuantitas }}</td>
                                     <td>
                                         <div class="d-flex gap-2">
                                             <!-- Edit -->
@@ -44,7 +46,8 @@
                                                 title="Edit" data-bs-toggle="modal" data-bs-target="#modalEditProduct"
                                                 data-id="{{ $product->uuid }}" data-name="{{ $product->product_name }}"
                                                 data-category="{{ $product->category_id }}"
-                                                data-amount="{{ $product->amount }}" data-qty="{{ $product->qty }}">
+                                                data-amount="{{ $product->amount }}"
+                                                data-qty="{{ $product->kuantitas_id }}">
                                                 <i class="fa-solid fa-pen-to-square"></i>
                                             </a>
 
